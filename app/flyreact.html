@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FlyReact: how a fruit fly brain reacts to your game trailer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --page:#f6f7f9; --surface:#ffffff; --ink:#0e1f33; --muted:#5a6b7d; --rule:#dde2e8;
+  --accent:#13915a; --accent-ink:#ffffff; --warn:#c2410c; --pane:#0e1f33; --track:#edf0f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#0b1622; --surface:#112131; --ink:#e6edf4; --muted:#93a4b6; --rule:#23384c;
+    --accent:#3cc483; --accent-ink:#06231a; --warn:#fb8a5a; --pane:#06101a; --track:#1a2d40;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0b1622; --surface:#112131; --ink:#e6edf4; --muted:#93a4b6; --rule:#23384c;
+  --accent:#3cc483; --accent-ink:#06231a; --warn:#fb8a5a; --pane:#06101a; --track:#1a2d40;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Geist,"Helvetica Neue",Arial,system-ui,sans-serif;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--rule);background:var(--surface)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none}
+nav{display:flex;gap:22px;font-size:.9rem;color:var(--muted)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--ink)}
+@media (max-width:520px){nav{display:none}}
+.intro{padding:44px 0 26px}
+h1{font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:0 0 12px;max-width:20ch}
+.intro p{color:var(--muted);max-width:60ch;margin:0;font-size:1.02rem}
+h2{font-size:1.15rem;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:22px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.workspace{grid-template-columns:1fr}}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;border:1.5px dashed var(--rule);border-radius:8px;padding:30px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.drop strong{font-weight:600}
+.drop small{color:var(--muted)}
+.drop .file{font-weight:500;color:var(--accent)}
+.field{display:flex;flex-direction:column;gap:6px;margin:16px 0 0;font-size:.85rem;color:var(--muted)}
+input[type=text]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:10px 12px}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+button{font:inherit;font-weight:500;border-radius:6px;padding:10px 18px;cursor:pointer;border:1px solid transparent}
+.primary{background:var(--accent);color:var(--accent-ink)}
+.secondary{background:transparent;color:var(--ink);border-color:var(--rule)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.samples{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+.samples div{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.samples button{padding:6px 12px;font-size:.85rem;background:var(--track);color:var(--ink)}
+.msg{font-size:.85rem;color:var(--muted);margin-top:12px;min-height:1.3em}
+.scorehead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.big{font-size:5.6rem;font-weight:600;letter-spacing:-.05em;line-height:.85}
+.big small{font-size:1.1rem;color:var(--muted);letter-spacing:0;font-weight:400;margin-left:4px}
+.verdict{font-size:1.15rem;font-weight:600;padding-bottom:6px}
+.verdict span{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
+.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--track);margin:22px 0 14px}
+.stack i{display:block;height:100%;transition:width .3s}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:.86rem}
+.legend div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.legend span::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
+.peak{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.result-actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.placeholder{color:var(--muted)}
+section.block{margin-top:40px}
+.monitor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:16px;align-items:start}
+.feeds{display:flex;flex-direction:column;gap:16px}
+@media (max-width:860px){.monitor{grid-template-columns:1fr}.feeds{display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.feeds{grid-template-columns:1fr}}
+.pane h3{font-size:.86rem;font-weight:500;color:var(--muted);margin:0 0 8px}
+.pane canvas.vid{width:100%;height:auto;display:block;border-radius:6px;background:var(--pane)}
+#braincv{width:100%;height:auto;aspect-ratio:760/460;display:block;border-radius:8px;background:#050c14}
+.timeline{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:.85rem;color:var(--muted)}
+.timeline .bar{flex:1;height:3px;background:var(--track);border-radius:2px;overflow:hidden}
+.timeline .bar i{display:block;height:100%;width:0;background:var(--accent)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:.82rem;padding:8px 10px;border-bottom:1px solid var(--rule)}
+td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+td.num,th.num{text-align:right}
+td canvas{display:block;width:180px;height:28px}
+.regname{white-space:nowrap}
+.regname small{display:block;color:var(--muted);font-size:.78rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:500;padding:2px 8px;border-radius:4px;background:var(--track)}
+.tag.hi{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.boardnote{font-size:.82rem;color:var(--muted);margin-top:10px}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.method p{color:var(--muted);margin:0 0 10px;font-size:.92rem}
+.weights td:last-child{color:var(--muted)}
+footer{margin-top:48px;border-top:1px solid var(--rule);padding:22px 0 36px;font-size:.82rem;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 3l4.3 2.5v5L13 13 8.7 10.5v-5z"/><path d="M8.7 10.5L13 13v5l-4.3 2.5L4.4 18v-5z" opacity=".55"/><path d="M17.3 10.5L21.6 13v5l-4.3 2.5L13 18v-5z" fill="var(--accent)" stroke="var(--accent)"/></g></svg>
+    FlyReact
+  </a>
+  <nav><a href="#analyze">Analyze</a><a href="#leaderboard">Leaderboard</a><a href="#method">Method</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>How does a fruit fly brain react to your game trailer?</h1>
+    <p>Upload a trailer and see what a fly's compound eyes pick up, which brain regions respond, and how strongly. Every game gets a Fly Score from 0 to 100.</p>
+  </section>
+
+  <section class="workspace" id="analyze">
+    <div class="panel">
+      <h2>Submit a trailer</h2>
+      <p class="sub">The first 60 seconds are analyzed in your browser. The video never leaves your device; only the score is shared.</p>
+      <label class="drop" id="drop" for="file">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+        <strong>Drop a video file here or browse</strong>
+        <small>MP4 or WebM</small>
+        <span class="file" id="fname"></span>
+      </label>
+      <input type="file" id="file" accept="video/mp4,video/webm,video/*" hidden>
+      <label class="field">Game title
+        <input type="text" id="gname" maxlength="60" placeholder="e.g. Hollow Knight: Silksong">
+      </label>
+      <div class="actions">
+        <button class="primary" id="run" disabled>Analyze trailer</button>
+        <button class="secondary" id="stop" disabled>Stop</button>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="samples">No trailer handy? Run a sample clip:
+        <div>
+          <button data-demo="invaders">Space shooter</button>
+          <button data-demo="racer">Racing</button>
+          <button data-demo="pong">Arcade paddle</button>
+          <button data-demo="puzzle">Block puzzle</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" aria-live="polite">
+      <h2>Fly Score</h2>
+      <p class="sub" id="scorefor">Results appear here as the trailer plays.</p>
+      <div class="scorehead">
+        <div class="big" id="score">0<small>/100</small></div>
+        <div class="verdict" id="verdict"><span>Grade</span>Waiting</div>
+      </div>
+      <div class="stack" id="stack"></div>
+      <div class="legend" id="legend"></div>
+      <div class="peak" id="peak"></div>
+      <div class="result-actions">
+        <button class="secondary" id="copy" disabled>Copy result</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Live response</h2>
+    <p class="sub">What the fly sees and how each brain region responds, frame by frame.</p>
+    <div class="panel">
+      <div class="monitor">
+        <div class="feeds">
+          <div class="pane"><h3>Trailer</h3><canvas class="vid" id="src" width="320" height="240"></canvas></div>
+          <div class="pane"><h3>Compound eye input</h3><canvas class="vid" id="hex" width="320" height="240"></canvas></div>
+        </div>
+        <div class="pane"><h3>Brain activity, about 3,600 simulated neurons</h3>
+          <canvas id="braincv" role="img" aria-label="Fruit fly brain with neurons flashing as they respond to the trailer"></canvas>
+        </div>
+      </div>
+      <div class="timeline"><span id="tc">0:00</span><div class="bar"><i id="prog"></i></div><span id="tcEnd">0:00</span></div>
+      <div class="tablewrap" style="margin-top:18px">
+        <table>
+          <thead><tr><th>Region</th><th>Activity over time</th><th class="num">Now</th><th class="num">Peak</th></tr></thead>
+          <tbody id="regions"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="leaderboard">
+    <h2>Leaderboard</h2>
+    <p class="sub" id="boardsub">Every analyzed trailer, ranked by Fly Score.</p>
+    <div class="panel tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>Game</th><th class="num">Fly Score</th><th>Grade</th><th>Submitted by</th></tr></thead>
+        <tbody id="board"></tbody>
+      </table>
+      <div class="boardnote" id="boardnote"></div>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <h2>Method</h2>
+    <p class="sub">How a trailer becomes a score.</p>
+    <div class="method">
+      <div class="panel">
+        <h2>From pixels to neurons</h2>
+        <p>Each frame is reduced to a 40 × 30 grid of light levels, close to the resolution of a fruit fly's compound eye (roughly 700–800 facets per eye).</p>
+        <p>From that input we measure motion on each side of the visual field, dark objects that grow quickly (the looming stimulus that triggers a fly's escape reflex), and how much the scene departs from what came before.</p>
+        <p>These signals drive the brain regions shown above. In this version, region activity is estimated from those visual features rather than simulated neuron by neuron.</p>
+      </div>
+      <div class="panel">
+        <h2>The Fly Score</h2>
+        <table class="weights">
+          <tr><td>Visual drive</td><td class="num">30%</td><td>Optic lobe activity</td></tr>
+          <tr><td>Escape</td><td class="num">30%</td><td>Looming triggers of the giant fiber pathway</td></tr>
+          <tr><td>Motor</td><td class="num">25%</td><td>Descending neurons that drive movement</td></tr>
+          <tr><td>Novelty</td><td class="num">15%</td><td>Mushroom body response to changing scenes</td></tr>
+        </table>
+        <p style="margin-top:14px">Grades: 85 and above is Full alarm, 70 Alarmed, 55 Alert, 40 Stirred, and below 40 Unbothered.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Region layout based on the adult fruit fly brain mapped by the FlyWire consortium (Nature, 2024). FlyReact is an independent project and is not affiliated with FlyWire.</footer>
+</main>
+
+<script>
+(function(){
+const SW=320,SH=240,GW=40,GH=30,N=GW*GH,HIST=240;
+const REG=[
+  {id:'olL',name:'Optic lobe, left',note:'Motion in the left visual field'},
+  {id:'olR',name:'Optic lobe, right',note:'Motion in the right visual field'},
+  {id:'mb',name:'Mushroom bodies',note:'Novelty and learning'},
+  {id:'cx',name:'Central complex',note:'Steering and navigation'},
+  {id:'lh',name:'Lateral horn',note:'Smell (no input from video)'},
+  {id:'gf',name:'Giant fiber',note:'Escape reflex'},
+  {id:'dn',name:'Descending neurons',note:'Motor commands'}
+];
+const PARTS=[['visual','Visual drive',30,1],['escape','Escape',30,.8],['motor','Motor',25,.6],['novelty','Novelty',15,.4]];
+const $=s=>document.querySelector(s);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let C={};function readColors(){C={accent:css('--accent')||'#13915a',warn:css('--warn')||'#c2410c',rule:css('--rule')||'#dde2e8',muted:css('--muted')||'#5a6b7d'};}
+readColors();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();paintAll();});}catch(e){}
+
+const src=$('#src'),sctx=src.getContext('2d'),hex=$('#hex'),hctx=hex.getContext('2d');
+const an=document.createElement('canvas');an.width=GW;an.height=GH;const actx=an.getContext('2d',{willReadFrequently:true});
+
+// region table
+const tbody=$('#regions'),spark={};
+REG.forEach(r=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="regname">${r.name}<small>${r.note}</small></td><td><canvas width="360" height="56"></canvas></td><td class="num" id="now-${r.id}">0</td><td class="num" id="pk-${r.id}">0</td>`;
+  tbody.appendChild(tr);spark[r.id]=tr.querySelector('canvas').getContext('2d');});
+// score legend
+const stack=$('#stack'),legend=$('#legend');
+PARTS.forEach(([k,n,w,o])=>{const i=document.createElement('i');i.id='s-'+k;i.style.background=`color-mix(in srgb,var(--accent) ${o*100}%,var(--track))`;stack.appendChild(i);
+  const d=document.createElement('div');d.innerHTML=`<span style="--c:color-mix(in srgb,var(--accent) ${o*100}%,var(--track))">${n}</span><b id="l-${k}">0 / ${w}</b>`;legend.appendChild(d);});
+
+function rng(seed){let a=seed*2654435761>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const tri=u=>1-Math.abs(2*(((u%1)+1)%1)-1);
+const DEMOS={
+  invaders:{name:'Sample: Space shooter',draw(c,t){const g=c.createLinearGradient(0,0,0,SH);g.addColorStop(0,'#dbe7f3');g.addColorStop(1,'#9fb3c8');c.fillStyle=g;c.fillRect(0,0,SW,SH);
+    const per=1.1,n=Math.floor(t/per);for(let k=Math.max(0,n-3);k<=n;k++){const age=t-k*per;if(age<0)continue;const r=rng(k+7);const x0=50+r()*220,y0=40+r()*120,s=3*Math.exp(1.9*age);if(s>420)continue;
+      const x=x0+(x0-160)*age*.6,y=y0+(y0-120)*age*.6;c.fillStyle='#161a24';c.fillRect(x-s/2,y-s/3,s,s*.62);c.fillRect(x-s/2,y+s*.25,s*.18,s*.2);c.fillRect(x+s*.32,y+s*.25,s*.18,s*.2);
+      c.fillStyle='#e8f0ff';c.fillRect(x-s*.28,y-s*.12,s*.14,s*.14);c.fillRect(x+s*.14,y-s*.12,s*.14,s*.14);}
+    const px=160+90*Math.sin(t*1.3);c.fillStyle='#2b3a55';c.beginPath();c.moveTo(px,SH-34);c.lineTo(px-14,SH-12);c.lineTo(px+14,SH-12);c.fill();}},
+  racer:{name:'Sample: Racing',draw(c,t){c.fillStyle='#07081a';c.fillRect(0,0,SW,SH);const vx=160+70*Math.sin(t*.8),vy=92;c.fillStyle='#22165a';c.fillRect(0,0,SW,vy);
+    c.strokeStyle='#ff4fd8';c.lineWidth=2;c.beginPath();c.moveTo(vx,vy);c.lineTo(10,SH);c.moveTo(vx,vy);c.lineTo(310,SH);c.stroke();
+    for(let i=0;i<12;i++){const p=(t*2.4+i/12)%1,z=p*p,y=vy+(SH-vy)*z,sz=2+z*34,cxp=vx+(160-vx)*z;c.fillStyle='#fdf6b2';c.fillRect(cxp-sz*.08,y,sz*.16,sz*.5);
+      c.fillStyle='#4fe3ff';const lx=vx+(-50-vx)*z,rx=vx+(370-vx)*z;c.fillRect(lx-sz*.15,y-sz,sz*.3,sz);c.fillRect(rx-sz*.15,y-sz,sz*.3,sz);}}},
+  pong:{name:'Sample: Arcade paddle',draw(c,t){c.fillStyle='#3a3f47';c.fillRect(0,0,SW,SH);c.fillStyle='#6b7280';for(let y=6;y<SH;y+=18)c.fillRect(158,y,4,10);
+    const bx=24+tri(t*.45)*272,by=16+tri(t*.7+.3)*208;c.fillStyle='#f5f5f5';c.fillRect(bx-4,by-4,8,8);
+    const ly=Math.max(26,Math.min(SH-26,by+18*Math.sin(t*2))),ry=Math.max(26,Math.min(SH-26,by-14*Math.cos(t*1.7)));c.fillRect(10,ly-24,6,48);c.fillRect(SW-16,ry-24,6,48);}},
+  puzzle:{name:'Sample: Block puzzle',draw(c,t){c.fillStyle='#f1e6d8';c.fillRect(0,0,SW,SH);c.strokeStyle='rgba(120,100,80,.12)';for(let x=0;x<=SW;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,SH);c.stroke();}
+    const cols=['#c9b6e4','#a8d5c2','#f5c6a5','#b6cde8'];const n=Math.floor(t/1.6);
+    for(let k=0;k<=n;k++){const age=t-k*1.6,col=(k*3)%8,target=SH-24*(1+Math.floor(k/8));const y=Math.min(-24+age*42,target-24);c.fillStyle=cols[k%4];c.fillRect(col*40+2,y,36,22);}}}
+};
+
+// engine state
+let running=false,mode=null,t0=0,raf=0,video=null,videoURL=null,DUR=10,curName='';
+const cur=new Float32Array(N),prev=new Float32Array(N),bg=new Float32Array(N),motionMap=new Float32Array(N),novMap=new Float32Array(N);
+let hasPrev=false,darkS=0,loomAcc=0,st=null;
+const act={},tgt={},hist={},peakR={};
+function reset(){motionMap.fill(0);novMap.fill(0);st={frames:0,sum:{},escFrames:0,events:0,armed:true,peak:{v:0,t:0,src:''}};REG.forEach(r=>{st.sum[r.id]=0;act[r.id]=0;hist[r.id]=[];peakR[r.id]=0;});hasPrev=false;darkS=0;loomAcc=0;}
+reset();
+const sat=(x,k)=>1-Math.exp(-x*k),clamp=x=>Math.max(0,Math.min(1,x));
+
+function analyze(t){
+  actx.drawImage(src,0,0,GW,GH);const d=actx.getImageData(0,0,GW,GH).data;let dark=0;
+  for(let i=0;i<N;i++){cur[i]=(.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])/255;if(cur[i]<.22)dark++;}dark/=N;
+  if(!hasPrev){prev.set(cur);bg.set(cur);darkS=dark;hasPrev=true;return;}
+  let mL=0,mR=0,nov=0;
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=y*GW+x,dd=Math.abs(cur[i]-prev[i]);motionMap[i]=motionMap[i]*.5+dd*.5;novMap[i]=Math.abs(cur[i]-bg[i]);if(x<GW/2)mL+=dd;else mR+=dd;nov+=novMap[i];bg[i]=bg[i]*.97+cur[i]*.03;}
+  mL/=N/2;mR/=N/2;nov/=N;
+  const nd=darkS*.7+dark*.3,loom=Math.max(0,nd-darkS-.002);darkS=nd;loomAcc=loomAcc*.85+loom;
+  tgt.olL=sat(mL,45);tgt.olR=sat(mR,45);tgt.mb=sat(nov,14);tgt.cx=clamp(Math.abs(mL-mR)*25+.15*(tgt.olL+tgt.olR));
+  tgt.lh=.04+.02*Math.random();tgt.gf=sat(loomAcc,40);tgt.dn=clamp(.55*tgt.gf+.3*tgt.cx+.25*(tgt.olL+tgt.olR)/2);
+  REG.forEach(r=>{act[r.id]+=(tgt[r.id]-act[r.id])*(r.id==='gf'?.45:.2);});prev.set(cur);
+  st.frames++;REG.forEach(r=>{st.sum[r.id]+=act[r.id];if(act[r.id]>peakR[r.id])peakR[r.id]=act[r.id];const h=hist[r.id];h.push(act[r.id]);if(h.length>HIST)h.shift();});
+  if(act.gf>.5){st.escFrames++;if(st.armed){st.events++;st.armed=false;onEscape();}}else if(act.gf<.3)st.armed=true;
+  const vis=(act.olL+act.olR)/2,inst=.4*act.gf+.3*act.dn+.3*vis;
+  if(inst>st.peak.v){const c={'escape reflex':act.gf,'motion vision':vis,'novelty response':act.mb,'steering':act.cx};st.peak={v:inst,t,src:Object.keys(c).reduce((a,b)=>c[a]>c[b]?a:b)};}
+}
+function scores(){if(!st||!st.frames)return null;const avg=k=>st.sum[k]/st.frames;
+  const visual=Math.round(100*(avg('olL')+avg('olR'))/2),escape=Math.round(Math.min(100,(st.escFrames/st.frames)*120+Math.min(st.events,6)*9)),
+  motor=Math.round(100*avg('dn')),novelty=Math.round(100*avg('mb'));
+  const cv=x=>Math.round(100*(1-Math.exp(-3*x/100))/(1-Math.exp(-3)));
+  const V=cv(visual),E=cv(escape),M=cv(motor),Nv=cv(novelty);
+  const total=Math.max(0,Math.min(100,Math.round(.3*V+.3*E+.25*M+.15*Nv)));
+  return{visual:V,escape:E,motor:M,novelty:Nv,total,grade:gradeOf(total),events:st.events,peakT:st.peak.t,peakSrc:st.peak.src};}
+function gradeOf(s){return s>=85?'Full alarm':s>=70?'Alarmed':s>=55?'Alert':s>=40?'Stirred':'Unbothered';}
+const fmt=t=>{t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+
+// rendering
+const HR=320/GW/Math.sqrt(3),HW=320/GW,HV=HR*1.5,hexPath=new Path2D();
+for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30),x=HR*.94*Math.cos(a),y=HR*.94*Math.sin(a);k?hexPath.lineTo(x,y):hexPath.moveTo(x,y);}hexPath.closePath();
+function drawHex(){hctx.fillStyle='#06101a';hctx.fillRect(0,0,320,240);const oy=(240-HV*GH)/2+HR;
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const v=cur[y*GW+x],g=Math.round(18+v*225);hctx.fillStyle=`rgb(${g},${g},${Math.min(255,g+8)})`;
+    hctx.setTransform(1,0,0,1,x*HW+(y%2?HW/2:0)+HW/4,oy+y*HV);hctx.fill(hexPath);}hctx.setTransform(1,0,0,1,0,0);}
+function drawSparks(){REG.forEach(r=>{const c=spark[r.id],W=360,H=56,h=hist[r.id];c.clearRect(0,0,W,H);
+  c.strokeStyle=C.rule;c.lineWidth=1;c.beginPath();c.moveTo(0,H-1);c.lineTo(W,H-1);c.stroke();
+  if(h.length>1){c.strokeStyle=r.id==='gf'?C.warn:C.accent;c.lineWidth=2.5;c.lineJoin='round';c.beginPath();
+    h.forEach((v,j)=>{const x=W*j/(HIST-1),y=H-3-v*(H-8);j?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();}
+  document.getElementById('now-'+r.id).textContent=Math.round(act[r.id]*100);document.getElementById('pk-'+r.id).textContent=Math.round(peakR[r.id]*100);});}
+function showScore(s,final){if(!s)return;$('#score').innerHTML=s.total+'<small>/100</small>';
+  $('#verdict').innerHTML=`<span>${final?'Final grade':'Grade so far'}</span>${s.grade}`;
+  PARTS.forEach(([k,n,w])=>{const pts=s[k]*w/100;document.getElementById('s-'+k).style.width=pts+'%';document.getElementById('l-'+k).textContent=`${pts.toFixed(0)} / ${w}`;});
+  $('#peak').textContent=s.peakSrc?`Strongest reaction at ${fmt(s.peakT)}, driven by ${s.peakSrc}.`+(s.events?` The escape reflex fired ${s.events} time${s.events>1?'s':''}.`:''):'';}
+function paintAll(){drawSparks();}
+
+function drawVideo(){const vw=video.videoWidth,vh=video.videoHeight;if(!vw)return;const s=Math.max(SW/vw,SH/vh),w=vw*s,h=vh*s;sctx.drawImage(video,(SW-w)/2,(SH-h)/2,w,h);}
+function loop(){if(!running)return;let t,end;
+  if(mode==='video'){end=Math.min(60,video.duration||60);t=video.currentTime;if(video.ended||t>=end){finish();return;}drawVideo();}
+  else{end=DUR;t=(performance.now()-t0)/1000;if(t>=end){finish();return;}DEMOS[mode].draw(sctx,t);}
+  analyze(t);drawHex();drawSparks();
+  $('#prog').style.width=(Math.min(1,t/end)*100)+'%';$('#tc').textContent=fmt(t);$('#tcEnd').textContent=fmt(end);
+  if(st.frames%8===0)showScore(scores(),false);raf=requestAnimationFrame(loop);}
+function msg(m){$('#msg').textContent=m||'';}
+function setRunning(on){running=on;$('#run').disabled=on||!video;$('#stop').disabled=!on;document.querySelectorAll('[data-demo]').forEach(b=>b.disabled=on);}
+
+function start(m){mode=m;reset();
+  curName=mode==='video'?($('#gname').value.trim()||video.dataset.name||'Untitled trailer'):DEMOS[mode].name;
+  $('#scorefor').textContent='Analyzing '+curName+'…';$('#copy').disabled=true;setRunning(true);msg('');
+  document.getElementById('analyze').scrollIntoView({block:'nearest'});
+  if(mode==='video'){video.currentTime=0;video.play().then(loop).catch(()=>{setRunning(false);msg('This video could not be played. Try an MP4 (H.264) file.');});}
+  else{t0=performance.now();loop();}}
+function finish(){if(!running)return;setRunning(false);cancelAnimationFrame(raf);if(video)video.pause();$('#prog').style.width='100%';
+  const s=scores();if(!s||st.frames<15){msg('The clip was too short to score. Use at least a few seconds of video.');return;}
+  showScore(s,true);$('#scorefor').textContent=curName;$('#copy').disabled=false;last={name:curName,...s};
+  if(mode==='video')submit(last);else msg('Sample clips are not added to the leaderboard.');}
+let last=null;
+
+
+// ---- brain renderer ----
+const BW=760,BH=460,bc=$('#braincv'),bx=bc.getContext('2d');
+function sizeBrain(){const dpr=Math.min(2,window.devicePixelRatio||1);bc.width=BW*dpr;bc.height=BH*dpr;bx.setTransform(dpr,0,0,dpr,0,0);}
+sizeBrain();
+const G={core:{cx:380,cy:200,rx:140,ry:112},olL:{cx:170,cy:210,rx:72,ry:122},olR:{cx:590,cy:210,rx:72,ry:122},
+  mbL:{cx:335,cy:122,rx:26,ry:22},mbR:{cx:425,cy:122,rx:26,ry:22},lhL:{cx:282,cy:158,rx:22,ry:17},lhR:{cx:478,cy:158,rx:22,ry:17},cx:{cx:380,cy:232,rx:52,ry:17}};
+const MBLOBE=[[[330,142],[300,172],[292,214]],[[430,142],[460,172],[468,214]]];
+const CORD={x:352,y:318,w:56,h:122};
+const NR=rng(42),neurons=[];
+const inE=(s,x,y)=>{const a=(x-s.cx)/s.rx,b=(y-s.cy)/s.ry;return a*a+b*b<=1;};
+function addE(s,n,reg,f){for(let i=0;i<n;i++){let x,y;do{x=s.cx+(NR()*2-1)*s.rx;y=s.cy+(NR()*2-1)*s.ry;}while(!inE(s,x,y));neurons.push({x,y,reg,c:0,cell:f?f(x,y,s):Math.floor(NR()*N)});}}
+const bez=(p,t)=>[(1-t)*(1-t)*p[0][0]+2*(1-t)*t*p[1][0]+t*t*p[2][0],(1-t)*(1-t)*p[0][1]+2*(1-t)*t*p[1][1]+t*t*p[2][1]];
+const retino=right=>(x,y,s)=>{const u=(x-(s.cx-s.rx))/(2*s.rx),v=(y-(s.cy-s.ry))/(2*s.ry);const col=Math.max(0,Math.min(GW/2-1,Math.floor(u*GW/2)))+(right?GW/2:0),row=Math.max(0,Math.min(GH-1,Math.floor(v*GH)));return row*GW+col;};
+addE(G.core,650,'bg');addE(G.olL,820,'olL',retino(false));addE(G.olR,820,'olR',retino(true));
+addE(G.mbL,170,'mb');addE(G.mbR,170,'mb');
+MBLOBE.forEach(p=>{for(let i=0;i<120;i++){const [x,y]=bez(p,NR());neurons.push({x:x+(NR()*2-1)*8,y:y+(NR()*2-1)*8,reg:'mb',c:0,cell:Math.floor(NR()*N)});}});
+addE(G.lhL,90,'lh');addE(G.lhR,90,'lh');addE(G.cx,200,'cx');
+for(let i=0;i<260;i++)neurons.push({x:CORD.x+NR()*CORD.w,y:CORD.y+NR()*CORD.h,reg:'dn',c:0,cell:0});
+const PATHS=[
+  {src:'olL',p:[[215,150],[270,98],[318,118]]},{src:'olR',p:[[545,150],[490,98],[442,118]]},
+  {src:'olL',p:[[226,232],[290,254],[330,236]]},{src:'olR',p:[[534,232],[470,254],[430,236]]},
+  {src:'gf',p:[[232,272],[320,302],[366,246]],warm:1},{src:'gf',p:[[528,272],[440,302],[394,246]],warm:1},
+  {src:'cx',p:[[380,250],[372,290],[380,324]]},{src:'mb',p:[[300,214],[330,240],[340,236]]},{src:'mb',p:[[460,214],[430,240],[420,236]]}];
+const GFL=[[[366,244],[358,330],[368,440]],[[394,244],[402,330],[392,440]]];
+let pulses=[],gfFlash=0,ripples=[],activeN=0;
+function onEscape(){gfFlash=1;ripples.push({r:6,a:1});}
+const LV=12,PAL=[],buckets=[];
+for(let k=0;k<LV;k++){const c=k/(LV-1);let r,g,b;if(c<.6){const f=c/.6;r=30+60*f;g=110+120*f;b=80+70*f;}else{const f=(c-.6)/.4;r=90+140*f;g=230+25*f;b=150+90*f;}
+  PAL.push(`rgba(${r|0},${g|0},${b|0},${(.28+.72*c).toFixed(2)})`);buckets.push([]);}
+function brainStep(){
+  if(!running){REG.forEach(r=>act[r.id]*=.96);for(let i=0;i<N;i++){motionMap[i]*=.9;novMap[i]*=.9;}}
+  const avg=(act.olL+act.olR+act.mb+act.cx+act.dn)/5;activeN=0;
+  for(const n of neurons){let p;
+    switch(n.reg){
+      case 'olL':case 'olR':p=.0015+Math.min(.5,motionMap[n.cell]*6);break;
+      case 'mb':p=.0015+act.mb*(novMap[n.cell]>.12?.14:.012);break;
+      case 'cx':p=.0015+act.cx*.12;break;
+      case 'lh':p=.0025;break;
+      case 'dn':p=.0015+act.dn*.16;break;
+      default:p=.0012+avg*.02;}
+    if(Math.random()<p)n.c=1;else n.c*=.87;if(n.c>.35)activeN++;}
+  PATHS.forEach((pa,i)=>{if(pulses.length<160&&Math.random()<act[pa.src]*.3)pulses.push({i,t:0,v:.02+Math.random()*.015});});
+  pulses.forEach(q=>q.t+=q.v);pulses=pulses.filter(q=>q.t<1);
+  gfFlash*=.94;ripples.forEach(r=>{r.r+=4.5;r.a*=.95;});ripples=ripples.filter(r=>r.a>.03);
+}
+function ell(s){bx.beginPath();bx.ellipse(s.cx,s.cy,s.rx,s.ry,0,0,Math.PI*2);bx.stroke();}
+function curve(p){bx.beginPath();bx.moveTo(p[0][0],p[0][1]);bx.quadraticCurveTo(p[1][0],p[1][1],p[2][0],p[2][1]);bx.stroke();}
+function label(t,x,y,al,v){bx.textAlign=al;bx.fillStyle='rgba(190,215,205,.62)';bx.fillText(t,x,y);if(v!=null){bx.fillStyle='rgba(225,245,235,.95)';bx.fillText(v,x,y+15);}}
+function brainDraw(){
+  bx.globalCompositeOperation='source-over';bx.fillStyle='#050c14';bx.fillRect(0,0,BW,BH);
+  bx.strokeStyle='rgba(120,190,165,.13)';bx.lineWidth=1;[G.core,G.olL,G.olR,G.mbL,G.mbR,G.lhL,G.lhR,G.cx].forEach(ell);
+  bx.beginPath();bx.roundRect?bx.roundRect(CORD.x,CORD.y,CORD.w,CORD.h,12):bx.rect(CORD.x,CORD.y,CORD.w,CORD.h);bx.stroke();
+  bx.strokeStyle='rgba(120,190,165,.07)';PATHS.forEach(pa=>curve(pa.p));
+  // giant fiber
+  bx.save();bx.strokeStyle=`rgba(255,138,76,${(.12+.88*Math.max(act.gf,gfFlash)).toFixed(2)})`;bx.lineWidth=1.6+3*gfFlash;bx.shadowColor='#ff8a4c';bx.shadowBlur=22*gfFlash;GFL.forEach(curve);bx.restore();
+  // neurons
+  bx.globalCompositeOperation='lighter';buckets.forEach(b=>b.length=0);
+  for(const n of neurons){if(n.c<.03)continue;buckets[Math.min(LV-1,Math.round(n.c*(LV-1)))].push(n);}
+  bx.fillStyle='rgba(60,150,115,.16)';for(const n of neurons){if(n.c<.03)bx.fillRect(n.x-.6,n.y-.6,1.2,1.2);}
+  buckets.forEach((b,k)=>{const c=k/(LV-1),s=1.3+c*2.3;bx.fillStyle=PAL[k];for(const n of b)bx.fillRect(n.x-s/2,n.y-s/2,s,s);
+    if(c>.6){bx.fillStyle=`rgba(120,255,190,${(.05*c).toFixed(3)})`;for(const n of b)bx.fillRect(n.x-4.5,n.y-4.5,9,9);}});
+  // pulses
+  pulses.forEach(q=>{const pa=PATHS[q.i];for(let k=0;k<5;k++){const tt=q.t-k*.025;if(tt<0)break;const [x,y]=bez(pa.p,tt);const a=(1-k/5)*.9;
+    bx.fillStyle=pa.warm?`rgba(255,160,100,${a})`:`rgba(170,255,215,${a})`;const s=k?2:3;bx.fillRect(x-s/2,y-s/2,s,s);}});
+  bx.globalCompositeOperation='source-over';
+  ripples.forEach(r=>{bx.strokeStyle=`rgba(255,138,76,${(r.a*.7).toFixed(2)})`;bx.lineWidth=1.5;bx.beginPath();bx.arc(380,250,r.r,0,Math.PI*2);bx.stroke();});
+  // labels
+  bx.font='500 12px Geist, Arial, sans-serif';const pct=k=>Math.round(act[k]*100)+'%';
+  label('Optic lobe, left',170,58,'center',pct('olL'));label('Optic lobe, right',590,58,'center',pct('olR'));
+  label('Mushroom bodies',380,62,'center',pct('mb'));label('Central complex',318,272,'right',pct('cx'));
+  label('Giant fiber',420,300,'left',pct('gf'));label('Nerve cord',420,372,'left',pct('dn'));
+  // HUD
+  bx.textAlign='left';bx.fillStyle='rgba(190,215,205,.62)';bx.fillText('Active neurons',16,26);
+  bx.font='600 20px Geist, Arial, sans-serif';bx.fillStyle='rgba(225,245,235,.95)';bx.fillText(activeN.toLocaleString(),16,50);
+  bx.font='500 12px Geist, Arial, sans-serif';bx.textAlign='right';bx.fillStyle='rgba(190,215,205,.62)';bx.fillText(running?'Live':'At rest',BW-16,26);
+  if(running){bx.fillStyle='#3cc483';bx.beginPath();bx.arc(BW-56,22,3.5,0,Math.PI*2);bx.fill();}
+  if(gfFlash>.06){bx.textAlign='right';bx.font='600 14px Geist, Arial, sans-serif';bx.fillStyle=`rgba(255,150,95,${Math.min(1,gfFlash*1.4).toFixed(2)})`;bx.fillText('Escape reflex triggered',BW-16,50);}
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function brainLoop(){if(!(reduce&&!running)){brainStep();brainDraw();}requestAnimationFrame(brainLoop);})();
+brainDraw();
+
+// inputs
+const fileIn=$('#file'),drop=$('#drop');
+function loadFile(f){if(!f)return;if(!/^video\//.test(f.type)&&!/\.(mp4|webm|mov|m4v)$/i.test(f.name)){msg('That file is not a video. Choose an MP4 or WebM file.');return;}
+  if(videoURL)URL.revokeObjectURL(videoURL);video=document.createElement('video');video.muted=true;video.playsInline=true;video.preload='auto';
+  videoURL=URL.createObjectURL(f);video.src=videoURL;video.dataset.name=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');
+  $('#fname').textContent=f.name;$('#gname').placeholder=video.dataset.name;
+  video.onloadeddata=()=>{drawVideo();$('#run').disabled=running;msg(`Ready. ${fmt(Math.min(60,video.duration||0))} of video will be analyzed.`);};
+  video.onerror=()=>{$('#run').disabled=true;msg('This video format is not supported in your browser. Try an MP4 (H.264) file.');};}
+fileIn.onchange=e=>loadFile(e.target.files[0]);
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+$('#run').onclick=()=>video&&start('video');$('#stop').onclick=finish;
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>start(b.dataset.demo));
+$('#copy').onclick=async()=>{if(!last)return;const r=last;
+  const txt=`I showed the trailer for ${r.name} to a fruit fly brain.\nFly Score: ${r.total}/100 (${r.grade})\nVisual drive ${r.visual}, escape ${r.escape}, motor ${r.motor}, novelty ${r.novelty}`;
+  try{await navigator.clipboard.writeText(txt);msg('Result copied to your clipboard.');}catch(e){msg(txt.replace(/\n/g,' | '));}};
+
+// leaderboard: shared via db when available, local otherwise
+let db=null,userCap=null,myId=null,shared=null,local=[];
+try{local=JSON.parse(localStorage.getItem('flyreact.local')||'[]')||[];}catch(e){local=[];}
+function saveLocal(){try{localStorage.setItem('flyreact.local',JSON.stringify(local.slice(0,50)));}catch(e){}}
+async function submit(r){const entry={name:r.name.slice(0,60),total:r.total,grade:r.grade,at:Date.now()};
+  if(db&&myId){try{const ref=db.collection('scores').doc(myId);const snap=await ref.get();const prevE=snap.exists?(snap.data().entries||[]):[];
+      const entries=prevE.filter(e=>e.name!==entry.name).concat([entry]).slice(-40);await ref.set({entries});msg('Added to the shared leaderboard.');return;}
+    catch(e){msg('Scored, but your access is view-only, so the result was kept on this device only.');}}
+  else msg('Saved to the leaderboard on this device.');
+  local=local.filter(e=>e.name!==entry.name);local.push(entry);saveLocal();renderBoard();}
+async function renderBoard(){let rows=[];
+  if(shared){shared.forEach(d=>(d.entries||[]).forEach(e=>rows.push({...e,by:d.id})));}
+  local.forEach(e=>{if(!rows.some(x=>x.name===e.name&&x.by===myId))rows.push({...e,by:myId||'me'});});
+  rows.sort((a,b)=>b.total-a.total);rows=rows.slice(0,25);
+  let names={};if(userCap&&rows.length){try{names=await userCap.profiles([...new Set(rows.map(r=>r.by).filter(x=>x&&x!=='me'))]);}catch(e){}}
+  const tb=$('#board');tb.innerHTML='';
+  if(!rows.length){tb.innerHTML='<tr><td colspan="5" class="placeholder">No trailers analyzed yet. Upload one above to take the first spot.</td></tr>';return;}
+  rows.forEach((r,i)=>{const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${i+1}</td><td></td><td class="num"><b>${r.total}</b></td><td><span class="tag ${r.total>=70?'hi':''}">${r.grade}</span></td><td></td>`;
+    tr.children[1].textContent=r.name;tr.children[4].textContent=(r.by===myId||r.by==='me')?'You':((names[r.by]&&names[r.by].name)||'Someone');tb.appendChild(tr);});}
+$('#boardnote').textContent='Scores from this device are shown until the shared leaderboard connects.';
+renderBoard();
+(async()=>{try{if(!window.claude||!window.claude.use)return;const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  userCap=u;if(u){try{myId=await u.id();}catch(e){}}
+  if(d){db=d;db.collection('scores').onSnapshot(snap=>{shared=snap.docs.filter(x=>x.exists).map(x=>({id:x.id,...x.data()}));
+      $('#boardnote').textContent='This leaderboard is shared with everyone who opens this page.';renderBoard();},
+    ()=>{$('#boardnote').textContent='The shared leaderboard is unavailable right now. Scores are saved on this device.';});}
+  else $('#boardnote').textContent='Scores are saved on this device.';}catch(e){}})();
+
+// first frame
+DEMOS.invaders.draw(sctx,.9);analyze(0);drawHex();paintAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+brain_model/
+results/phase1/
+_to_delete/
+.venv/
+__pycache__/
+*.mp4
+*.webm
+/data/
+results/
+.claude/settings.local.json
+.DS_Store
+.venv-flyvis/
+data_flyvis/
+
+# working notes and drafts, kept on this machine only
+CLAUDE.md
+.claude/
+docs/REPLIT_PLAN.md
+docs/launch/

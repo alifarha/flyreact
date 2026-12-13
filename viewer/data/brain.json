@@ -1,0 +1,40 @@
+{
+ "n": 138639,
+ "groups": [
+  "opticL",
+  "opticR",
+  "mushroom",
+  "central",
+  "lateral",
+  "giant",
+  "descending",
+  "other"
+ ],
+ "hiddenGroup": 8,
+ "groupCounts": {
+  "opticL": 43327,
+  "opticR": 42765,
+  "mushroom": 5177,
+  "central": 2875,
+  "lateral": 556,
+  "giant": 2,
+  "descending": 1297,
+  "other": 42626
+ },
+ "nDriven": 15848,
+ "nHidden": 14,
+ "layout": "uint16 xyz * n (0..65535 -> -1..1), uint8 group * n, uint8 driven * n",
+ "extentNm": [
+  814848.0,
+  391528.0,
+  278080.0
+ ],
+ "centreNm": [
+  495456.0,
+  -247124.0,
+  139680.0
+ ],
+ "halfNm": 407424.0,
+ "axes": "x: fly's left to right, y: up (dorsal), z: towards posterior",
+ "positions": "FlyWire annotation point per neuron (a point on the neuron, not always the cell body)"
+}

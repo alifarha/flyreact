@@ -1,0 +1,246 @@
+{
+ "_note": "The famous videos to show the simulated brain. Only the simulated reaction is ever stored (no picture, no sound). Links were checked to exist on 2026-12-13 by title only; nobody watched them. import_recording.py matches a recording's typed name against 'names'.",
+ "category": "Videos",
+ "videos": [
+  {
+   "key": "obama_fly",
+   "title": "Obama swats a fly",
+   "blurb": "A president kills a fly mid-interview (2009)",
+   "names": [
+    "obama",
+    "obama fly",
+    "obama swats a fly"
+   ],
+   "link": "https://www.youtube.com/watch?v=DFjABTzRVtE",
+   "batch": 1,
+   "moment": "Start a few seconds before the swat."
+  },
+  {
+   "key": "rickroll",
+   "title": "The Rickroll",
+   "blurb": "Rick Astley, \"Never Gonna Give You Up\"",
+   "names": [
+    "rickroll",
+    "rick roll",
+    "rick astley",
+    "never gonna give you up"
+   ],
+   "link": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "batch": 1,
+   "moment": "The first chorus, with the dancing."
+  },
+  {
+   "key": "dramatic_chipmunk",
+   "title": "Dramatic Chipmunk",
+   "blurb": "Five seconds, ending in a sudden zoom",
+   "names": [
+    "dramatic chipmunk",
+    "chipmunk"
+   ],
+   "link": "https://www.youtube.com/watch?v=mfhBM_Yay6w",
+   "batch": 1,
+   "moment": "It is only 5 s long: set it to loop, or replay it during the 20 s."
+  },
+  {
+   "key": "hyperspace",
+   "title": "Jump to hyperspace",
+   "blurb": "Star Wars: stars streaking out from the centre",
+   "names": [
+    "hyperspace",
+    "star wars",
+    "star wars hyperspace",
+    "jump to hyperspace"
+   ],
+   "link": "https://www.youtube.com/watch?v=QwR_5b_dLKo",
+   "batch": 1,
+   "moment": "Official Star Wars channel, cockpit view. Pick a stretch with the streaking stars. A fan-made tunnel version: https://www.youtube.com/watch?v=u_249JpBPsw"
+  },
+  {
+   "key": "jump_scare",
+   "title": "A jump scare",
+   "blurb": "A quiet scene, then something lunges at the camera",
+   "names": [
+    "jump scare",
+    "jumpscare",
+    "scary maze"
+   ],
+   "search": "scary maze game original",
+   "batch": 1,
+   "moment": "Start about 10 s before the scare."
+  },
+  {
+   "key": "dvd_logo",
+   "title": "Bouncing DVD logo",
+   "blurb": "Will it hit the corner?",
+   "names": [
+    "dvd",
+    "dvd logo",
+    "bouncing dvd logo"
+   ],
+   "link": "https://www.youtube.com/watch?v=DXQ9sCpRwkw",
+   "batch": 1,
+   "moment": "Any 20 s."
+  },
+  {
+   "key": "bob_ross",
+   "title": "Bob Ross paints",
+   "blurb": "The Joy of Painting: the calm end of the scale",
+   "names": [
+    "bob ross",
+    "joy of painting"
+   ],
+   "link": "https://www.youtube.com/@bobross_thejoyofpainting",
+   "batch": 1,
+   "moment": "Any episode, while he is painting."
+  },
+  {
+   "key": "karate_kid_chopsticks",
+   "title": "Mr. Miyagi catches a fly",
+   "blurb": "The Karate Kid (1984), the chopsticks scene",
+   "names": [
+    "karate kid",
+    "miyagi",
+    "chopsticks"
+   ],
+   "link": "https://www.youtube.com/watch?v=YeLuUyAl6kY",
+   "batch": 2
+  },
+  {
+   "key": "breaking_bad_fly",
+   "title": "Breaking Bad, \"Fly\"",
+   "blurb": "Walter White hunts a fly in the lab",
+   "names": [
+    "breaking bad",
+    "breaking bad fly"
+   ],
+   "link": "https://www.youtube.com/watch?v=fHPFfqZjuDU",
+   "batch": 2
+  },
+  {
+   "key": "chameleon_tongue",
+   "title": "Chameleon tongue",
+   "blurb": "A chameleon catches prey in slow motion",
+   "names": [
+    "chameleon",
+    "chameleon tongue"
+   ],
+   "link": "https://www.youtube.com/watch?v=nKEpv7l5eJA",
+   "batch": 2
+  },
+  {
+   "key": "nyan_cat",
+   "title": "Nyan Cat",
+   "blurb": "Endless sideways scrolling",
+   "names": [
+    "nyan cat",
+    "nyan"
+   ],
+   "search": "Nyan Cat original",
+   "batch": 2
+  },
+  {
+   "key": "harlem_shake",
+   "title": "Harlem Shake",
+   "blurb": "Calm, then sudden chaos",
+   "names": [
+    "harlem shake"
+   ],
+   "link": "https://www.youtube.com/watch?v=4hpEnLtqUDg",
+   "batch": 2
+  },
+  {
+   "key": "gangnam_style",
+   "title": "Gangnam Style",
+   "blurb": "PSY, the official video",
+   "names": [
+    "gangnam style",
+    "gangnam",
+    "psy"
+   ],
+   "link": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+   "batch": 2
+  },
+  {
+   "key": "baby_shark",
+   "title": "Baby Shark",
+   "blurb": "Pinkfong, the dance video",
+   "names": [
+    "baby shark"
+   ],
+   "link": "https://www.youtube.com/watch?v=XqZsoesa55w",
+   "batch": 2
+  },
+  {
+   "key": "trench_run",
+   "title": "Death Star trench run",
+   "blurb": "Star Wars: flying down the trench",
+   "names": [
+    "trench run",
+    "death star",
+    "death star trench run"
+   ],
+   "link": "https://www.youtube.com/watch?v=YGvxxIN8jFk",
+   "batch": 2,
+   "moment": "Fan upload; check it is the scene you want."
+  },
+  {
+   "key": "stargate_2001",
+   "title": "2001: the Stargate",
+   "blurb": "2001: A Space Odyssey, the Stargate sequence",
+   "names": [
+    "2001",
+    "stargate",
+    "2001 stargate",
+    "space odyssey"
+   ],
+   "link": "https://www.youtube.com/watch?v=iWrSeqGrtSA",
+   "batch": 2
+  },
+  {
+   "key": "roller_coaster",
+   "title": "Roller coaster, front seat",
+   "blurb": "Front-seat point of view",
+   "names": [
+    "roller coaster",
+    "rollercoaster",
+    "coaster"
+   ],
+   "link": "https://www.youtube.com/watch?v=JyQ-6jvWm7g",
+   "batch": 2
+  },
+  {
+   "key": "opening_crawl",
+   "title": "Star Wars opening crawl",
+   "blurb": "Text drifting slowly away",
+   "names": [
+    "opening crawl",
+    "star wars crawl",
+    "crawl"
+   ],
+   "search": "Star Wars A New Hope opening crawl",
+   "batch": 2
+  },
+  {
+   "key": "venus_flytrap",
+   "title": "Venus flytrap",
+   "blurb": "A trap closes on an insect",
+   "names": [
+    "venus flytrap",
+    "flytrap"
+   ],
+   "search": "Venus flytrap catches fly time lapse",
+   "batch": 2
+  },
+  {
+   "key": "fly_swatter",
+   "title": "Fly swatter",
+   "blurb": "A swatter coming down, in slow motion",
+   "names": [
+    "fly swatter",
+    "swatter"
+   ],
+   "search": "fly swatter slow motion",
+   "batch": 2
+  }
+ ]
+}

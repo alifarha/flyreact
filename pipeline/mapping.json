@@ -1,0 +1,32 @@
+{
+  "_about": "Feature -> neuron mapping for FlyReact (Phase 3). Our own design choice; see docs/METHOD.md. Each channel drives every neuron of the listed FlyWire v783 cell types on one side with a Poisson input whose rate follows the feature: rate = maxHz * x / (x + x50). Edit here, then rerun pipeline/build_mapping.py.",
+  "version": 1,
+  "annotations": "data/flywire/Supplemental_file1_neuron_annotations.tsv",
+  "sides": {"L": "left", "R": "right"},
+  "_sides_note": "Left half of the screen = left visual field = left eye = left optic lobe (fly facing the screen centre). Fly optic lobes are ipsilateral to their eye.",
+  "channels": [
+    {"name": "T4a", "feature": "t4prog", "cellTypes": ["T4a"], "x50": 0.5, "maxHz": 100, "why": "ON motion detectors, front-to-back (lobula plate layer 1)"},
+    {"name": "T4b", "feature": "t4regr", "cellTypes": ["T4b"], "x50": 0.5, "maxHz": 100, "why": "ON motion detectors, back-to-front (layer 2)"},
+    {"name": "T4c", "feature": "t4up",   "cellTypes": ["T4c"], "x50": 0.5, "maxHz": 100, "why": "ON motion detectors, upward (layer 3)"},
+    {"name": "T4d", "feature": "t4down", "cellTypes": ["T4d"], "x50": 0.5, "maxHz": 100, "why": "ON motion detectors, downward (layer 4)"},
+    {"name": "T5a", "feature": "t5prog", "cellTypes": ["T5a"], "x50": 0.5, "maxHz": 100, "why": "OFF motion detectors, front-to-back"},
+    {"name": "T5b", "feature": "t5regr", "cellTypes": ["T5b"], "x50": 0.5, "maxHz": 100, "why": "OFF motion detectors, back-to-front"},
+    {"name": "T5c", "feature": "t5up",   "cellTypes": ["T5c"], "x50": 0.5, "maxHz": 100, "why": "OFF motion detectors, upward"},
+    {"name": "T5d", "feature": "t5down", "cellTypes": ["T5d"], "x50": 0.5, "maxHz": 100, "why": "OFF motion detectors, downward"},
+    {"name": "LPLC2", "feature": "expand", "cellTypes": ["LPLC2"], "x50": 0.1, "maxHz": 100, "why": "Looming detectors selective for outward motion in all directions; major giant fiber input"},
+    {"name": "LC4", "feature": "expandOff", "cellTypes": ["LC4"], "x50": 0.1, "maxHz": 100, "why": "Looming detectors for dark approaching objects; major giant fiber input"},
+    {"name": "L1", "feature": "novOn", "cellTypes": ["L1"], "x50": 0.05, "maxHz": 50, "why": "Broad early-visual input for scene change: ON pathway lamina neurons (brightening vs background)"},
+    {"name": "L2", "feature": "novOff", "cellTypes": ["L2"], "x50": 0.05, "maxHz": 50, "why": "Broad early-visual input for scene change: OFF pathway lamina neurons (darkening vs background)"}
+  ],
+  "_direction_note": "T4/T5 subtype a-d = front-to-back / back-to-front / up / down is from memory of Maisak et al. 2013 (Nature) - VERIFY before publishing. Swapping is a one-line change per channel here.",
+  "readout": {
+    "_about": "Groups used later (Phase 5) to summarise simulated activity. Selected from the same annotation file.",
+    "opticL":     {"super_class": ["optic", "visual_projection", "visual_centrifugal"], "side": "left"},
+    "opticR":     {"super_class": ["optic", "visual_projection", "visual_centrifugal"], "side": "right"},
+    "mushroom":   {"cell_class": ["Kenyon_Cell"]},
+    "central":    {"cell_class": ["CX"]},
+    "lateral":    {"cell_class": ["LHLN", "LHCENT"]},
+    "giant":      {"cell_type": ["DNp01"]},
+    "descending": {"super_class": ["descending"]}
+  }
+}

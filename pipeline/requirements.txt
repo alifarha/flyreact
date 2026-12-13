@@ -1,0 +1,10 @@
+# Tested 2026-10-04 with Python 3.10, brian2 2.9.0, numpy 2.2.6, pandas 2.3.3, pyarrow 25.0.1, Cython 3.3.0.
+# (The model repo pins brian2 2.5.1; 2.9.0 reproduces its shipped example output, see docs/PHASE1_REPORT.md.)
+brian2>=2.9
+numpy
+pandas
+pyarrow
+joblib
+Cython
+opencv-python-headless   # Phase 2 feature extraction
+# Optional, only to re-export the sample clips: playwright (then: playwright install chromium)
