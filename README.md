@@ -2,6 +2,8 @@
 
 **Show a simulated fruit fly brain any video: a film scene, a meme, a game, your webcam.**
 
+**[Try it in your browser](https://alifarha.github.io/flyreact/)** (Chrome on a desktop or laptop works best).
+
 Video features drive real visual neurons in a whole-brain simulation of the fruit fly connectome. FlyReact reduces a video to what a fly-like visual system would pick up (motion, approaching objects), feeds
 that into 15,848 real visual neurons of the [FlyWire](https://flywire.ai) connectome, and lets a published
 whole-brain model run the other ~123,000 neurons. The viewer then shows all 138,639 neurons as they spike.
@@ -88,7 +90,7 @@ four procedurally drawn samples, and eight controls and tests.
 ![The FlyReact viewer: every neuron of the simulated fly brain, lit up by first-person shooter gameplay](docs/images/viewer.png)
 
 ```bash
-git clone <this repo> && cd flyreact
+git clone https://github.com/alifarha/flyreact.git && cd flyreact
 python flyreact.py view
 ```
 
