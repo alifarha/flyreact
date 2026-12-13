@@ -1,0 +1,252 @@
+{
+ "n": 138639,
+ "nConnections": 15091983,
+ "nTargets": 16553,
+ "groups": [
+  {
+   "channel": "L1",
+   "side": "L",
+   "feature": "novOnL",
+   "x50": 0.05,
+   "maxHz": 50,
+   "n": 802
+  },
+  {
+   "channel": "L1",
+   "side": "R",
+   "feature": "novOnR",
+   "x50": 0.05,
+   "maxHz": 50,
+   "n": 789
+  },
+  {
+   "channel": "L2",
+   "side": "L",
+   "feature": "novOffL",
+   "x50": 0.05,
+   "maxHz": 50,
+   "n": 900
+  },
+  {
+   "channel": "L2",
+   "side": "R",
+   "feature": "novOffR",
+   "x50": 0.05,
+   "maxHz": 50,
+   "n": 797
+  },
+  {
+   "channel": "LC4",
+   "side": "L",
+   "feature": "expandOffL",
+   "x50": 0.1,
+   "maxHz": 100,
+   "n": 54
+  },
+  {
+   "channel": "LC4",
+   "side": "R",
+   "feature": "expandOffR",
+   "x50": 0.1,
+   "maxHz": 100,
+   "n": 50
+  },
+  {
+   "channel": "LPLC2",
+   "side": "L",
+   "feature": "expandL",
+   "x50": 0.1,
+   "maxHz": 100,
+   "n": 108
+  },
+  {
+   "channel": "LPLC2",
+   "side": "R",
+   "feature": "expandR",
+   "x50": 0.1,
+   "maxHz": 100,
+   "n": 102
+  },
+  {
+   "channel": "T4a",
+   "side": "L",
+   "feature": "t4progL",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 725
+  },
+  {
+   "channel": "T4a",
+   "side": "R",
+   "feature": "t4progR",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 737
+  },
+  {
+   "channel": "T4b",
+   "side": "L",
+   "feature": "t4regrL",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 752
+  },
+  {
+   "channel": "T4b",
+   "side": "R",
+   "feature": "t4regrR",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 748
+  },
+  {
+   "channel": "T4c",
+   "side": "L",
+   "feature": "t4upL",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 864
+  },
+  {
+   "channel": "T4c",
+   "side": "R",
+   "feature": "t4upR",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 842
+  },
+  {
+   "channel": "T4d",
+   "side": "L",
+   "feature": "t4downL",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 796
+  },
+  {
+   "channel": "T4d",
+   "side": "R",
+   "feature": "t4downR",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 777
+  },
+  {
+   "channel": "T5a",
+   "side": "L",
+   "feature": "t5progL",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 741
+  },
+  {
+   "channel": "T5a",
+   "side": "R",
+   "feature": "t5progR",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 743
+  },
+  {
+   "channel": "T5b",
+   "side": "L",
+   "feature": "t5regrL",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 753
+  },
+  {
+   "channel": "T5b",
+   "side": "R",
+   "feature": "t5regrR",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 760
+  },
+  {
+   "channel": "T5c",
+   "side": "L",
+   "feature": "t5upL",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 775
+  },
+  {
+   "channel": "T5c",
+   "side": "R",
+   "feature": "t5upR",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 766
+  },
+  {
+   "channel": "T5d",
+   "side": "L",
+   "feature": "t5downL",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 740
+  },
+  {
+   "channel": "T5d",
+   "side": "R",
+   "feature": "t5downR",
+   "x50": 0.5,
+   "maxHz": 100,
+   "n": 727
+  },
+  {
+   "sense": "sugar",
+   "maxHz": 150,
+   "n": 32
+  },
+  {
+   "sense": "bitter",
+   "maxHz": 150,
+   "n": 42
+  },
+  {
+   "sense": "touch",
+   "maxHz": 150,
+   "n": 631
+  }
+ ],
+ "watch": {
+  "mn9": 138332,
+  "escapeLeft": [
+   39826,
+   1133,
+   41678
+  ],
+  "escapeRight": [
+   95216,
+   43619,
+   95123
+  ],
+  "touch": [
+   5039,
+   85369,
+   133180,
+   55791,
+   91598,
+   35701,
+   110386,
+   106116,
+   94330,
+   24560,
+   35121,
+   106682
+  ]
+ },
+ "params": {
+  "dtMs": 0.6,
+  "vThMv": 7.0,
+  "tMbrMs": 20.0,
+  "tauMs": 5.0,
+  "tRfcMs": 2.2,
+  "tDlyMs": 1.8,
+  "wSynMv": 0.275
+ },
+ "note": "Shiu et al. parameters; dtMs is the live-mode time step (the reference runs use 0.1 ms)",
+ "rawBytes": 91106458
+}

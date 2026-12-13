@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyReact: show a simulated fruit fly brain any video</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%2315131c'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='23' cy='16' r='2.5'/%3E%3Ccircle cx='19.5' cy='22.06' r='2.5'/%3E%3Ccircle cx='12.5' cy='22.06' r='2.5'/%3E%3Ccircle cx='9' cy='16' r='2.5'/%3E%3Ccircle cx='12.5' cy='9.94' r='2.5'/%3E%3Ccircle cx='19.5' cy='9.94' r='2.5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.9' fill='%23a98bff'/%3E%3C/svg%3E">
+<meta name="description" content="Video features drive real visual neurons in a whole-brain simulation of the fruit fly connectome. 138,639 neurons, shown as they spike.">
+<meta name="theme-color" content="#f3efe7">
+<link rel="stylesheet" href="style.css?v=20261213a">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="irid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8fcf"/><stop offset=".5" stop-color="#a98bff"/><stop offset="1" stop-color="#6fc2ff"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#15131c"/><g fill="#fff" opacity="0.92"><circle cx="23" cy="16" r="2.5"/><circle cx="19.5" cy="22.06" r="2.5"/><circle cx="12.5" cy="22.06" r="2.5"/><circle cx="9" cy="16" r="2.5"/><circle cx="12.5" cy="9.94" r="2.5"/><circle cx="19.5" cy="9.94" r="2.5"/></g><circle cx="16" cy="16" r="2.9" fill="url(#irid)"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 2.6 7 7.5 7.6v.8c-4.9.6-6.9 3-7.5 7.6h-.8c-.6-4.6-2.6-7-7.5-7.6v-.8c4.9-.6 6.9-3 7.5-7.6Z" fill="currentColor"/><circle cx="19.5" cy="19" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-tour" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 8.5-2 5-5 2 2-5Z" fill="currentColor"/></symbol>
+  <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v6.5m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clean" viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9m6 0h3.5A1.5 1.5 0 0 1 20 5.5V9m0 6v3.5a1.5 1.5 0 0 1-1.5 1.5H15m-6 0H5.5A1.5 1.5 0 0 1 4 18.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lanes" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-view" viewBox="0 0 24 24"><path d="M4 8h9m4 0h3M4 16h3m4 0h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="16" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="12.5" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 11 5-3v8l-5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m10.5 11 4 2.5-4 2.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 20h7M12 16.5V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-throw" viewBox="0 0 24 24"><circle cx="15" cy="13" r="5.5" fill="currentColor"/><path d="M3 6.5h5M2.5 11h4M4 15.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sweep" viewBox="0 0 24 24"><rect x="9.5" y="3.5" width="5" height="17" rx="1.5" fill="currentColor"/><path d="M3 12h3.5m11 0H21m-15.5-2.5L3 12l2.5 2.5m13-5L21 12l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sneak" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.6"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="i-sugar" viewBox="0 0 24 24"><path d="m12 3 7.5 4.2v9.6L12 21l-7.5-4.2V7.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m4.8 7.4 7.2 4 7.2-4M12 11.4V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bitter" viewBox="0 0 24 24"><path d="M12 3.5s6 6.4 6 10.6a6 6 0 0 1-12 0c0-4.2 6-10.6 6-10.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 15.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-touch" viewBox="0 0 24 24"><path d="M10 20c0-6-1-9-5.5-14.5M14 20c0-6 1-9 5.5-14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="5" r="2" fill="currentColor"/><circle cx="19.5" cy="5" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+</svg>
+
+<div id="app">
+  <main id="stage" aria-label="Simulated fruit fly brain">
+    <canvas id="gl" aria-label="3D view of the simulated fruit fly brain"></canvas>
+    <div id="vignette"></div>
+    <div class="ring"></div><div class="ring"></div>
+    <div id="escape" role="status">
+      <div id="flyStage">
+        <svg id="fly" viewBox="0 0 64 48" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none">
+            <path d="M24 20 L12 12 M23 25 L9 26 M25 30 L13 38 M40 20 L52 12 M41 25 L55 26 M39 30 L51 38"/>
+          </g>
+          <ellipse class="wing" cx="22" cy="31" rx="13" ry="5.5" transform="rotate(38 22 31)"/>
+          <ellipse class="wing" cx="42" cy="31" rx="13" ry="5.5" transform="rotate(-38 42 31)"/>
+          <ellipse cx="32" cy="32" rx="5.5" ry="10" fill="currentColor"/>
+          <ellipse cx="32" cy="21" rx="6.5" ry="6" fill="currentColor"/>
+          <circle cx="32" cy="12" r="5" fill="currentColor"/>
+          <circle class="eyeDot" cx="28.2" cy="11" r="2.4"/><circle class="eyeDot" cx="35.8" cy="11" r="2.4"/>
+        </svg>
+      </div>
+      <div class="escapeText"><b id="escapeTitle">Escape reflex</b><span id="escapeSub"></span></div>
+    </div>
+    <div id="caption"></div>
+  </main>
+
+  <div id="rail">
+    <header id="brand">
+      <div class="wordmark"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg><h1>FlyReact</h1></div>
+      <p class="hero">A simulated fly brain <span class="pill"><svg aria-hidden="true"><use href="#i-spark"/></svg>reacting</span> to</p>
+      <div id="now"><b id="nowTitle"></b><span id="nowBlurb"></span></div>
+    </header>
+
+    <aside id="readout" class="panel" aria-label="Simulated response">
+      <section id="scoreBox">
+        <div class="eyebrow">Fly Score <span class="tag">provisional</span></div>
+        <div class="scoreRow">
+          <div class="gauge">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="51" pathLength="100"/>
+              <circle class="arc" cx="60" cy="60" r="51" pathLength="100"/>
+            </svg>
+            <span id="scoreNum">–</span>
+          </div>
+          <div class="scoreSide">
+            <span id="scoreGrade"></span>
+            <button id="btnMore" type="button" aria-expanded="false">More</button>
+          </div>
+        </div>
+        <p class="fine">How strongly the simulated visual system responds. Not a rating of what it watched.</p>
+        <div id="scoreParts"></div>
+      </section>
+      <section id="cutBox" hidden>
+        <div class="eyebrow">Cut a pathway</div>
+        <div id="cutButtons" class="seg"></div>
+        <p class="fine" id="cutNote"></p>
+      </section>
+      <details id="regionsBox">
+        <summary class="eyebrow">Brain regions</summary>
+        <div id="regions"></div>
+        <p class="fine">Bars are relative to the random-noise control.</p>
+      </details>
+    </aside>
+
+    <aside id="eye" class="panel" aria-label="What the eye model receives">
+      <div class="eyebrow"><svg aria-hidden="true"><use href="#i-eye"/></svg>What the eye receives</div>
+      <div class="padFrame"><canvas id="eyeCanvas"></canvas></div>
+      <p class="fine" id="eyeNote"></p>
+      <div id="liveControls" hidden>
+        <div class="seg sourceSeg" role="group" aria-label="What to show it">
+          <button id="srcPad" type="button" class="intact" aria-pressed="true"><svg aria-hidden="true"><use href="#i-pad"/></svg><span>Stimulus pad</span></button>
+          <button id="srcCam" type="button" class="intact" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Webcam</span></button>
+          <button id="srcFile" type="button" class="intact" aria-pressed="false"><svg aria-hidden="true"><use href="#i-file"/></svg><span>Video file</span></button>
+          <button id="srcScreen" type="button" class="intact" aria-pressed="false" title="Pick a browser tab or window, for example a video playing on a website"><svg aria-hidden="true"><use href="#i-screen"/></svg><span>A tab or window</span></button>
+          <input id="fileInput" type="file" accept="video/*" hidden>
+        </div>
+        <div class="seg" id="padButtons">
+          <button id="padThrow" type="button"><svg aria-hidden="true"><use href="#i-throw"/></svg>Throw something</button>
+          <button id="padSweep" type="button"><svg aria-hidden="true"><use href="#i-sweep"/></svg>Sweep a bar</button>
+          <button id="padGame" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sneak"/></svg>Sneak up on it</button>
+        </div>
+        <p id="gameMsg" hidden></p>
+        <div class="seg" id="senseButtons" title="Senses the brain model was validated on: taste and antennal touch">
+          <button id="senseSugar" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sugar"/></svg>Sugar</button>
+          <button id="senseBitter" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bitter"/></svg>Bitter</button>
+          <button id="senseTouch" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-touch"/></svg>Touch antennae</button>
+        </div>
+        <p class="fine" id="senseOut"></p>
+        <div class="seg recordRow"><button id="btnRecord" type="button" title="Keep the fly's reaction to the next 20 seconds as a clip. Only simulated brain activity is saved, never the picture."><svg aria-hidden="true"><use href="#i-rec"/></svg>Record 20 s</button></div>
+        <p class="fine" id="liveStatus"></p>
+      </div>
+    </aside>
+  </div>
+
+  <nav id="topbar" aria-label="Page">
+    <button id="btnTour" type="button" class="primary"><svg aria-hidden="true"><use href="#i-tour"/></svg><span class="lbl">Take the tour</span></button>
+    <button id="btnAbout" type="button" title="What am I looking at?"><svg aria-hidden="true"><use href="#i-about"/></svg><span class="lbl">What is this?</span></button>
+    <button id="btnCard" type="button" title="Save an image of this result to share"><svg aria-hidden="true"><use href="#i-card"/></svg><span class="lbl">Save card</span></button>
+    <button id="btnClean" type="button" title="Hide the panels for screen recording (H)"><svg aria-hidden="true"><use href="#i-clean"/></svg><span class="lbl">Clean view</span></button>
+  </nav>
+
+  <div id="welcome" class="panel" hidden>
+    <span class="orb" aria-hidden="true"></span>
+    <p><b>A disc is approaching a simulated fruit fly.</b> Each time it gets close, the fly's escape circuit fires.</p>
+    <div class="tourNav">
+      <button id="welcomeTour" type="button" class="primary">Take the tour</button>
+      <button id="welcomeLive" type="button">Show it something yourself</button>
+      <span class="spacer"></span>
+      <button id="welcomeClose" type="button" class="iconBtn" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+
+  <div id="tour" class="panel" hidden>
+    <div class="tourBar" aria-hidden="true"><i></i></div>
+    <p id="tourText"></p>
+    <div class="tourNav">
+      <span id="tourStep"></span>
+      <span class="spacer"></span>
+      <button id="tourExit" type="button">Exit tour</button>
+      <button id="tourNext" type="button" class="primary">Next</button>
+    </div>
+  </div>
+
+  <footer id="transport" class="panel">
+    <div class="controls">
+      <button id="btnPlay" type="button" class="primary clipOnly" aria-label="Play or pause">Pause</button>
+      <span id="time" class="clipOnly">0.0 s</span>
+      <span id="liveInfo" class="liveOnly"></span>
+      <button id="btnCrate" type="button" aria-expanded="false" aria-controls="crate" aria-haspopup="dialog">
+        <span class="record" aria-hidden="true"><i></i></span>
+        <span class="np"><small id="npKicker">Now playing</small><b id="npTitle">–</b></span>
+        <span id="npScore"></span>
+        <span class="npMore"><span class="lbl">All clips</span><svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+      </button>
+      <button id="btnOwn" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="ownMenu" title="Show the simulated brain your own video, webcam, a browser tab, or the stimulus pad">
+        <svg aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl">Show it your own</span>
+      </button>
+      <button id="btnLanes" type="button" aria-pressed="false" title="Show the video input and each brain region as separate lanes"><svg aria-hidden="true"><use href="#i-lanes"/></svg><span class="lbl">Details</span></button>
+      <button id="btnView" type="button" aria-expanded="false"><svg aria-hidden="true"><use href="#i-view"/></svg><span class="lbl">View</span></button>
+    </div>
+    <canvas id="timeline" aria-label="Timeline of video input and simulated response"></canvas>
+  </footer>
+</div>
+
+<section id="crate" class="panel" hidden role="dialog" aria-labelledby="crateTitle">
+  <header class="crateHead">
+    <div><h2 id="crateTitle">Pick a clip</h2><p class="fine">Replay a recorded simulation, or show it something yourself.</p></div>
+    <button id="crateClose" type="button" class="iconBtn" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </header>
+  <nav id="crateTabs" aria-label="Clip groups"></nav>
+  <aside id="clips" aria-label="Clips"></aside>
+</section>
+
+<div id="ownMenu" class="panel" role="menu" aria-label="Show it your own" hidden>
+  <button type="button" role="menuitemradio" aria-checked="false" data-src="file"><svg aria-hidden="true"><use href="#i-file"/></svg><span><b>Open a video</b><small>The file stays in your browser</small></span></button>
+  <button type="button" role="menuitemradio" aria-checked="false" data-src="camera"><svg aria-hidden="true"><use href="#i-cam"/></svg><span><b>Webcam</b><small>Wave at it, or bring a hand closer</small></span></button>
+  <button type="button" role="menuitemradio" aria-checked="false" data-src="screen"><svg aria-hidden="true"><use href="#i-screen"/></svg><span><b>A tab or window</b><small>A video playing on any website</small></span></button>
+  <button type="button" role="menuitemradio" aria-checked="false" data-src="pad"><svg aria-hidden="true"><use href="#i-pad"/></svg><span><b>Stimulus pad</b><small>Throw a dark disc at it</small></span></button>
+  <p class="fine">Or drop a video anywhere on the page.</p>
+</div>
+<div id="viewMenu" class="panel" hidden>
+    <label class="clipOnly">Speed
+      <select id="speed">
+        <option value="0.25">0.25×</option>
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+      </select>
+    </label>
+    <label class="clipOnly" title="Play at quarter speed for a moment when the escape circuit fires">Slow at escapes <input type="checkbox" id="chkSlow" checked></label>
+    <label>Rotate <input type="checkbox" id="chkRotate" checked></label>
+    <label title="Each click is one spike of the giant fiber (simulation run 0)">Sound <input type="checkbox" id="chkSound"></label>
+    <label id="lblShapes" hidden title="Traced shapes of the giant fiber (red), LPLC2 (gold) and LC4 (pink) neurons">Escape pathway <input type="checkbox" id="chkShapes" checked></label>
+    <label title="Neurons whose input rate is set from the video">Driven neurons <input type="checkbox" id="chkDriven"></label>
+    <dl id="keys" aria-label="Keyboard and mouse shortcuts">
+      <div class="clipOnly"><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
+      <div class="clipOnly"><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Step half a second (Shift: 2 s)</dd></div>
+      <div class="clipOnly"><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Previous or next clip</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Clean view</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>This menu</dd></div>
+      <div><dt>Double-click</dt><dd>Reset the brain view</dd></div>
+    </dl>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="dropHint">Drop a video to show it to the fly<span>It plays on this computer only. Nothing is uploaded.</span></div>
+<div id="loading">Loading 138,639 neurons…</div>
+
+<dialog id="about">
+  <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
+  <h2>What am I looking at?</h2>
+  <p>Each dot is one neuron of the FlyWire connectome, the complete wiring diagram of an adult female fruit fly brain, placed at its annotated position. All 138,639 neurons of the model are drawn. A dot lights up when that neuron spikes in the simulation.</p>
+
+  <h3>How it works</h3>
+  <ol>
+    <li><strong>Video to features.</strong> Each clip is reduced to a 40×30 grayscale "compound eye" image, then passed through fly-like motion detectors and a looming detector.</li>
+    <li><strong>Features to real neurons.</strong> The feature values set the input firing rates of 15,848 real visual neurons (types T4, T5, LPLC2, LC4, L1 and L2). <em>This mapping is our own design choice</em>, not a published model of the fly eye.</li>
+    <li><strong>Whole-brain simulation.</strong> The leaky integrate-and-fire model of Shiu et al. takes over, unchanged: every neuron and every connection weight comes from the connectome. We record the spikes of every neuron.</li>
+  </ol>
+
+  <h3>What this is not</h3>
+  <ul>
+    <li>No real fly watched anything. This is a computer simulation.</li>
+    <li>The Fly Score does not say whether a video or a game is good or liked. It measures how strongly the simulated visual system responds to motion and approaching objects.</li>
+    <li>The Shiu et al. model is best validated for feeding and grooming circuits. Visual pathways are less validated.</li>
+    <li>The score is provisional. A novelty part is missing because the mushroom body stays silent for visual input in this model.</li>
+  </ul>
+
+  <h3>Reading the display</h3>
+  <ul>
+    <li>Brightness follows the spike count per 100 ms, from one simulation run, smoothed for display.</li>
+    <li>Region bars are scaled between two controls: a blank gray screen (complete silence) and random noise (the ceiling).</li>
+    <li>"Escape!" marks the start of a burst of the giant fiber, the neuron pair that triggers a fly's escape jump. For recorded clips it is shown when at least two of three simulation runs agree. The jumping fly, the rings, the camera push and the pulse running down the giant fiber are illustrations of that event: the simulation ends at the brain and has no body, and the model keeps one value per neuron.</li>
+    <li>"What the eye receives" shows the 40×30 grayscale image the feature extraction starts from. It is shown for synthetic and test clips only. No game, film or video footage is shown or stored: for those clips only the simulated reaction is kept.</li>
+    <li>"Cut a pathway" replays a clip with one group of neurons silenced: their outgoing connections are set to zero, the method used by Shiu et al., and they receive no input. In this project the looming detectors LPLC2 and LC4 are driven directly from the video, so silencing them tests how the escape signal reaches the giant fiber, not how looming is detected.</li>
+    <li>With sound on, each click is one giant-fiber spike.</li>
+    <li><strong>Sneak up on it</strong> is a game on the stimulus pad: an object straight ahead comes closer as you move the pointer toward the centre. You win by reaching the centre without a giant-fiber burst. Slow approaches work because the looming detectors respond to how fast the image grows. In a real fly a single giant-fiber spike is enough for a takeoff, and flies have other escape routes too, so the real animal is harder to catch than this.</li>
+    <li><strong>Taste and touch</strong> (live mode) switch on real sensory neurons: sugar-sensing or bitter-sensing taste neurons, or the antennal touch neurons. These are the senses the brain model was validated on. Sugar drives the motor neuron that extends the proboscis to feed (MN9), and adding bitter shuts it down, as the original paper reports. For touch we show the descending neurons that respond most in the model; we have not matched them to the named grooming neurons.</li>
+    <li><strong>Which way it escapes.</strong> In live mode the escape panel says which side the threat is on, read from three escape-related descending neuron types (DNp02, DNp04, DNp11) that fire on the side of an approaching object in the model. Moving the fly icon away from that side is our own rule.</li>
+    <li><strong>Record 20 s</strong> (live mode) keeps the simulated reaction to the next 20 seconds as a clip you can replay and save as a file. It stores spikes, rates and the score from one live run. It never stores the picture you showed.</li>
+    <li><strong>Your content, your responsibility.</strong> Whatever you show the fly (a webcam, a file, a browser tab) is read on your own machine and is not uploaded or kept. You decide what to show it and what to do with the results; make sure you have the right to use any video you publish alongside them.</li>
+    <li><strong>Live mode</strong> runs the same whole-brain model in your browser, on the stimulus pad, your webcam, a video file you choose or drop onto the page, or a browser tab or window you pick (for example a video playing on a website). Files and screen pictures are read on your computer and never uploaded or recorded. It uses a 0.6 ms time step instead of the 0.1 ms of the recorded runs; in our checks that matches on test clips and runs up to about 7 % high on the giant fiber for busy footage. Camera frames never leave the browser tab: only a 40×30 grayscale image is computed from them, on your machine.</li>
+    <li>The lines are the traced shapes of 316 real neurons: the giant fiber pair (red) and the looming detectors LPLC2 (gold) and LC4 (pink) that connect to it. A whole neuron brightens when it spikes; the model has one value per neuron, so no signal is shown travelling along a branch.</li>
+  </ul>
+
+  <h3>Sources</h3>
+  <ul class="refs">
+    <li>Dorkenwald et al., "Neuronal wiring diagram of an adult brain", <em>Nature</em> 634, 124–138 (2024). <a href="https://doi.org/10.1038/s41586-024-07558-y" target="_blank" rel="noopener">doi:10.1038/s41586-024-07558-y</a></li>
+    <li>Schlegel et al., "Whole-brain annotation and multi-connectome cell typing of Drosophila", <em>Nature</em> 634, 139–152 (2024). <a href="https://pubmed.ncbi.nlm.nih.gov/39358521/" target="_blank" rel="noopener">PubMed 39358521</a></li>
+    <li>Shiu et al., "A Drosophila computational brain model reveals sensorimotor processing", <em>Nature</em> 634, 210–219 (2024). <a href="https://doi.org/10.1038/s41586-024-07763-9" target="_blank" rel="noopener">doi:10.1038/s41586-024-07763-9</a></li>
+  </ul>
+</dialog>
+
+<script type="module" src="app.js?v=20261213a"></script>
+</body>
+</html>

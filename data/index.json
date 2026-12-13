@@ -1,0 +1,155 @@
+{
+ "nNeurons": 138639,
+ "clips": [
+  {
+   "id": "wardogs_fps",
+   "title": "Wardogs",
+   "category": "Games",
+   "blurb": "First-person shooter gameplay",
+   "score": 78,
+   "grade": "Alarmed",
+   "durationS": 11.4,
+   "escapeEvents": 2
+  },
+  {
+   "id": "eldenring_malenia",
+   "title": "Elden Ring",
+   "category": "Games",
+   "blurb": "Malenia boss fight",
+   "score": 31,
+   "grade": "Unbothered",
+   "durationS": 9.1,
+   "escapeEvents": 3
+  },
+  {
+   "id": "cyberpunk2077_drive",
+   "title": "Cyberpunk 2077",
+   "category": "Games",
+   "blurb": "Night drive",
+   "score": 7,
+   "grade": "Unbothered",
+   "durationS": 20.0,
+   "escapeEvents": 0
+  },
+  {
+   "id": "html_invaders",
+   "title": "Space shooter",
+   "category": "Synthetic samples",
+   "blurb": "Procedurally drawn clip",
+   "score": 66,
+   "grade": "Alert",
+   "durationS": 10.0,
+   "escapeEvents": 4
+  },
+  {
+   "id": "html_racer",
+   "title": "Racing",
+   "category": "Synthetic samples",
+   "blurb": "Procedurally drawn clip",
+   "score": 20,
+   "grade": "Unbothered",
+   "durationS": 10.0,
+   "escapeEvents": 1
+  },
+  {
+   "id": "html_pong",
+   "title": "Arcade paddle",
+   "category": "Synthetic samples",
+   "blurb": "Procedurally drawn clip",
+   "score": 19,
+   "grade": "Unbothered",
+   "durationS": 10.0,
+   "escapeEvents": 0
+  },
+  {
+   "id": "html_puzzle",
+   "title": "Block puzzle",
+   "category": "Synthetic samples",
+   "blurb": "Procedurally drawn clip",
+   "score": 1,
+   "grade": "Unbothered",
+   "durationS": 10.0,
+   "escapeEvents": 0
+  },
+  {
+   "id": "test_loom_dark",
+   "title": "Looming dark disc",
+   "category": "Controls and tests",
+   "blurb": "Five approaching dark discs",
+   "score": 61,
+   "grade": "Alert",
+   "durationS": 10.0,
+   "escapeEvents": 5
+  },
+  {
+   "id": "test_loom_bright",
+   "title": "Looming bright disc",
+   "category": "Controls and tests",
+   "blurb": "Five approaching bright discs",
+   "score": 59,
+   "grade": "Alert",
+   "durationS": 10.0,
+   "escapeEvents": 5
+  },
+  {
+   "id": "test_recede_dark",
+   "title": "Receding dark disc",
+   "category": "Controls and tests",
+   "blurb": "The dark loom played backwards",
+   "score": 39,
+   "grade": "Unbothered",
+   "durationS": 10.0,
+   "escapeEvents": 3
+  },
+  {
+   "id": "test_bar_right",
+   "title": "Bar moving sideways",
+   "category": "Controls and tests",
+   "blurb": "Motion without approach",
+   "score": 34,
+   "grade": "Unbothered",
+   "durationS": 10.0,
+   "escapeEvents": 0
+  },
+  {
+   "id": "test_bar_up",
+   "title": "Bar moving up",
+   "category": "Controls and tests",
+   "blurb": "Vertical motion",
+   "score": 43,
+   "grade": "Stirred",
+   "durationS": 10.0,
+   "escapeEvents": 0
+  },
+  {
+   "id": "control_drift",
+   "title": "Slow natural texture",
+   "category": "Controls and tests",
+   "blurb": "Slow drift, like calm nature footage",
+   "score": 6,
+   "grade": "Unbothered",
+   "durationS": 10.0,
+   "escapeEvents": 0
+  },
+  {
+   "id": "control_noise",
+   "title": "Random noise",
+   "category": "Controls and tests",
+   "blurb": "Ceiling: flicker drives everything",
+   "score": 100,
+   "grade": "Full alarm",
+   "durationS": 10.0,
+   "escapeEvents": 1
+  },
+  {
+   "id": "control_gray",
+   "title": "Blank gray screen",
+   "category": "Controls and tests",
+   "blurb": "Floor: the model stays silent",
+   "score": 0,
+   "grade": "Unbothered",
+   "durationS": 10.0,
+   "escapeEvents": 0
+  }
+ ]
+}
